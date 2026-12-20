@@ -201,4 +201,38 @@ document.getElementById("tab-closed").addEventListener("click", function () {
     filterIssues("closed", this);
 });
 
+// ===== Search =====
+const searchInput = document.getElementById("search-input");
+const searchBtn = document.getElementById("search-btn");
+
+const searchIssues = async () => {
+    const searchText = searchInput.value.trim();
+
+    // search works on all issues, so make "All" tab active
+    setActiveTab(document.getElementById("tab-all"));
+
+    if (searchText === "") {
+        displayIssues(allIssues);
+        return;
+    }
+
+    showLoading();
+    const url = `https://phi-lab-server.vercel.app/api/v1/lab/issues/search?q=${searchText}`;
+    const res = await fetch(url);
+    const data = await res.json();
+    displayIssues(data.data);
+};
+
+searchBtn.addEventListener("click", searchIssues);
+
+searchInput.addEventListener("keyup", function (event) {
+    if (event.key === "Enter") {
+        searchIssues();
+    }
+    // when input is cleared, show all issues again
+    if (searchInput.value === "") {
+        searchIssues();
+    }
+});
+
 loadAllIssues();
