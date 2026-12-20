@@ -73,6 +73,9 @@ function displayIssues(issues) {
 
         const card = document.createElement("div");
         card.className = `card-border ${issue.status}`;
+        card.addEventListener("click", function () {
+            loadIssueDetails(issue.id);
+        });
         card.innerHTML = `
             <div class="card">
                 <div class="card-top">
@@ -97,6 +100,71 @@ function displayIssues(issues) {
         cardsContainer.appendChild(card);
     });
 }
+
+// ===== Issue details modal =====
+const issueModal = document.getElementById("issue-modal");
+const modalContent = document.getElementById("modal-content");
+
+const loadIssueDetails = async (id) => {
+    modalContent.innerHTML = `
+        <div class="loading">
+            <span class="spinner"></span>
+        </div>
+    `;
+    issueModal.showModal();
+
+    const url = `https://phi-lab-server.vercel.app/api/v1/lab/issue/${id}`;
+    const res = await fetch(url);
+    const data = await res.json();
+    displayIssueDetails(data.data);
+};
+
+function displayIssueDetails(issue) {
+    const date = new Date(issue.createdAt).toLocaleDateString("en-GB");
+    const statusText = issue.status === "open" ? "Opened" : "Closed";
+    const assignee = issue.assignee ? issue.assignee : "Unassigned";
+
+    modalContent.innerHTML = `
+        <div class="modal-head">
+            <h2 class="modal-title">${issue.title}</h2>
+            <div class="modal-info">
+                <span class="status-badge ${issue.status}">${statusText}</span>
+                <span class="small-dot"></span>
+                <span>${statusText} by ${issue.author}</span>
+                <span class="small-dot"></span>
+                <span>${date}</span>
+            </div>
+        </div>
+
+        <div class="labels">
+            ${getLabelsHTML(issue.labels)}
+        </div>
+
+        <p class="modal-description">${issue.description}</p>
+
+        <div class="modal-details">
+            <div>
+                <p class="details-title">Assignee:</p>
+                <p class="details-value">${assignee}</p>
+            </div>
+            <div>
+                <p class="details-title">Priority:</p>
+                <span class="priority priority-${issue.priority}">${issue.priority}</span>
+            </div>
+        </div>
+
+        <div class="modal-action">
+            <button class="btn-close" onclick="issueModal.close()">Close</button>
+        </div>
+    `;
+}
+
+// close modal when clicking outside the box
+issueModal.addEventListener("click", function (event) {
+    if (event.target === issueModal) {
+        issueModal.close();
+    }
+});
 
 // ===== Tab buttons =====
 const tabButtons = document.querySelectorAll(".tab-btn");
