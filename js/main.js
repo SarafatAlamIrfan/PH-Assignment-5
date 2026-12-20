@@ -98,4 +98,39 @@ function displayIssues(issues) {
     });
 }
 
+// ===== Tab buttons =====
+const tabButtons = document.querySelectorAll(".tab-btn");
+
+function setActiveTab(clickedButton) {
+    tabButtons.forEach(btn => btn.classList.remove("active"));
+    clickedButton.classList.add("active");
+}
+
+function filterIssues(status, clickedButton) {
+    setActiveTab(clickedButton);
+    showLoading();
+
+    // small delay so the spinner is visible
+    setTimeout(() => {
+        if (status === "all") {
+            displayIssues(allIssues);
+        } else {
+            const filtered = allIssues.filter(issue => issue.status === status);
+            displayIssues(filtered);
+        }
+    }, 300);
+}
+
+document.getElementById("tab-all").addEventListener("click", function () {
+    filterIssues("all", this);
+});
+
+document.getElementById("tab-open").addEventListener("click", function () {
+    filterIssues("open", this);
+});
+
+document.getElementById("tab-closed").addEventListener("click", function () {
+    filterIssues("closed", this);
+});
+
 loadAllIssues();

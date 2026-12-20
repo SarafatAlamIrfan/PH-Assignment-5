@@ -458,8 +458,15 @@ button {
 .card-border {
     padding-top: 3px;
     border-radius: 4px;
-    background-color: #00A96E;
     cursor: pointer;
+}
+
+.card-border.open {
+    background-color: #00A96E;
+}
+
+.card-border.closed {
+    background-color: #A855F7;
 }
 
 .card {
