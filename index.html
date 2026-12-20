@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - GitHub Issues Tracker</title>
+    <link rel="icon" href="assets/github-logo.png">
+
+    <!-- Geist font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-body">
+
+    <main class="login-card">
+        <!-- logo, title, sub-title -->
+        <div class="login-top">
+            <img src="assets/github-logo.png" alt="GitHub Logo" class="login-logo">
+            <div class="login-heading">
+                <h1>GitHub Issues Tracker</h1>
+                <p>Sign in to manage your issues</p>
+            </div>
+        </div>
+
+        <!-- inputs -->
+        <form id="login-form" class="login-form">
+            <div class="login-inputs">
+                <div class="field">
+                    <label for="username" class="label-username">Username</label>
+                    <div class="field-box">
+                        <input type="text" id="username" placeholder="Enter Username" class="input-box">
+                        <p class="hint">Default: admin</p>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="password">Password</label>
+                    <div class="field-box">
+                        <input type="password" id="password" placeholder="Enter Password" class="input-box input-password">
+                        <p class="hint hint-purple">Default: admin123</p>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-signin">Sign In</button>
+        </form>
+
+        <!-- OR line -->
+        <div class="or-line">
+            <span class="line"></span>
+            <span>OR</span>
+            <span class="line"></span>
+        </div>
+
+        <!-- demo credentials -->
+        <div class="demo">
+            <p class="demo-title">Demo Credentials:</p>
+            <div class="demo-box">
+                <p>Username: admin<br>Password: admin123</p>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>
